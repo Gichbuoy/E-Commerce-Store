@@ -19,8 +19,8 @@
             $password = $_POST['password'];
 
             //query
-            $login = $conn->query("SELECT * FROM admins WHERE email='$email'"); // validates correct email
-            $login->execute();
+            $login = $conn->prepare("SELECT * FROM admins WHERE email = :email"); // validates correct email
+            $login->execute([":email" => $email]);
 
             $fetch = $login->fetch(PDO::FETCH_ASSOC);  //fetch data as an associative array
 
